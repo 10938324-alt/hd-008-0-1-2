@@ -34,8 +34,14 @@
             :progress="currentProgress"
             :today-signed-in="todaySignedIn"
             :sign-in-reward="signInReward"
+            :monthly-invite-count="monthlyInviteCount"
+            :can-invite-this-month="canInviteThisMonth"
+            :invite-exp-reward="inviteExpReward"
+            :invite-monthly-limit="inviteMonthlyLimit"
+            :validate-invite-code="validateInviteCode"
+            :all-profiles="state.profiles"
             @update="updateProfile"
-            @register="registerProfile"
+            @register="handleRegister"
             @sign-in="signIn"
             @reset="resetAll"
           />
@@ -74,6 +80,7 @@ import TaskBoard from './components/TaskBoard.vue';
 import { useGrowthSystem } from './composables/useGrowthSystem';
 
 const {
+  state,
   achievements,
   currentProfile,
   activeProfile,
@@ -86,7 +93,11 @@ const {
   activeProgress,
   todaySignedIn,
   totals,
+  monthlyInviteCount,
+  canInviteThisMonth,
   signInReward,
+  inviteExpReward,
+  inviteMonthlyLimit,
   updateProfile,
   registerProfile,
   selectProfile,
@@ -94,5 +105,10 @@ const {
   claimTask,
   signIn,
   resetAll,
+  validateInviteCode,
 } = useGrowthSystem();
+
+function handleRegister(payload) {
+  return registerProfile(payload);
+}
 </script>

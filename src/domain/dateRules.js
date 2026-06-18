@@ -5,6 +5,12 @@ export function getDateKey(date = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+export function getMonthKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${year}-${month}`;
+}
+
 export function getWeekKey(date = new Date()) {
   const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const day = copy.getDay() || 7;

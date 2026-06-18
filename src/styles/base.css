@@ -517,6 +517,224 @@ label {
   font-weight: 800;
 }
 
+.invite-section {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e6ece8;
+}
+
+.invite-header {
+  margin-bottom: 12px;
+}
+
+.invite-header h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+.invite-code-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.invite-code-box {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed #2d6d63;
+  border-radius: 8px;
+  background: #eef7f3;
+}
+
+.invite-code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #286052;
+}
+
+.copy-button {
+  min-width: 72px;
+}
+
+.invite-progress {
+  margin-bottom: 14px;
+}
+
+.invite-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #43504d;
+  font-weight: 700;
+}
+
+.invite-progress-header .limit-reached {
+  color: #9b3b31;
+}
+
+.progress-warning {
+  background: linear-gradient(90deg, #9b3b31, #d66b5f) !important;
+}
+
+.limit-warning {
+  margin: 8px 0 0;
+  color: #9b3b31;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.invited-by {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1f7f3;
+  color: #3a5a50;
+  font-size: 13px;
+}
+
+.invited-by b {
+  color: #286052;
+}
+
+.invite-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.invite-list-header span {
+  font-size: 13px;
+  color: #66747a;
+  font-weight: 700;
+}
+
+.invite-empty {
+  padding: 24px 12px;
+  text-align: center;
+  border: 1px dashed #dce4df;
+  border-radius: 8px;
+}
+
+.invite-empty p {
+  margin: 0;
+  color: #66747a;
+  font-size: 13px;
+}
+
+.invite-list-content {
+  display: grid;
+  gap: 8px;
+}
+
+.invite-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #e0e7e2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.invitee-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.invitee-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: #eef5f0;
+  color: #2d6d63;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.invitee-info strong {
+  display: block;
+  font-size: 14px;
+}
+
+.invitee-info small {
+  color: #66747a;
+  font-size: 12px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 32, 38, 0.56);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(23, 32, 38, 0.28);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.register-form {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.input-error {
+  border-color: #c55347 !important;
+  box-shadow: 0 0 0 3px rgba(197, 83, 71, 0.14) !important;
+}
+
+.error-text {
+  margin: 6px 0 0;
+  color: #9b3b31;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.success-text {
+  margin: 6px 0 0;
+  color: #286052;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.success-text.big {
+  margin-top: 4px;
+  font-size: 15px;
+  text-align: center;
+}
+
 @media (max-width: 980px) {
   .app-header,
   .workspace {

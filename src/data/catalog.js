@@ -1,6 +1,10 @@
 export const MAX_LEVEL = 50;
 export const LEVEL_STEP_EXP = 120;
 
+export const INVITE_EXP_REWARD = 150;
+export const INVITE_MONTHLY_LIMIT = 5;
+export const INVITE_CODE_LENGTH = 8;
+
 export const dailyTasks = [
   {
     id: 'post_update',

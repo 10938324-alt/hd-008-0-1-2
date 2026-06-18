@@ -4,6 +4,15 @@ import { normalizeProfile } from '../domain/growthRules';
 
 const STORAGE_KEY = 'community-growth-system-v1';
 
+function generateInviteCode() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let code = '';
+  for (let i = 0; i < 8; i++) {
+    code += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return code;
+}
+
 export function createInitialState() {
   const now = new Date();
   return {
@@ -18,6 +27,11 @@ export function createInitialState() {
         nickname: '当前用户',
         exp: 0,
         avatar: '',
+        inviteCode: 'ABC12345',
+        invitations: [
+          { inviteeId: 'user-2', inviteeNickname: '林小满', invitedAt: new Date(now.getTime() - 86400000 * 10).toISOString(), rewarded: true },
+          { inviteeId: 'user-3', inviteeNickname: '社区阿哲', invitedAt: new Date(now.getTime() - 86400000 * 5).toISOString(), rewarded: true },
+        ],
         stats: {
           completedTasks: 0,
           signInStreak: 0,
@@ -32,6 +46,8 @@ export function createInitialState() {
         avatar: '',
         weeklyExp: 180,
         lastActiveAt: new Date(now.getTime() - 3600000).toISOString(),
+        inviteCode: 'LMN67890',
+        invitedBy: 'ABC12345',
         stats: {
           completedTasks: 16,
           signInStreak: 5,
@@ -46,6 +62,8 @@ export function createInitialState() {
         avatar: '',
         weeklyExp: 260,
         lastActiveAt: new Date(now.getTime() - 7200000).toISOString(),
+        inviteCode: 'XYZ24680',
+        invitedBy: 'ABC12345',
         stats: {
           completedTasks: 28,
           signInStreak: 3,
@@ -60,6 +78,7 @@ export function createInitialState() {
         avatar: '',
         weeklyExp: 90,
         lastActiveAt: new Date(now.getTime() - 10800000).toISOString(),
+        inviteCode: 'PQR13579',
         stats: {
           completedTasks: 45,
           signInStreak: 1,
@@ -107,6 +126,9 @@ export function createProfile(payload = {}) {
     weeklyExp: Number(payload.weeklyExp || 0),
     lastSignInDate: payload.lastSignInDate || '',
     lastActiveAt: payload.lastActiveAt || new Date().toISOString(),
+    inviteCode: payload.inviteCode || generateInviteCode(),
+    invitedBy: payload.invitedBy || '',
+    invitations: Array.isArray(payload.invitations) ? payload.invitations : [],
     stats: {
       completedTasks: Number(payload.stats?.completedTasks || 0),
       signInStreak: Number(payload.stats?.signInStreak || 0),
